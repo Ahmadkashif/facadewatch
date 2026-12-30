@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>facadewatch: repaired, then unsafe again</title>
+<style>
+:root{--ink:#2a1f1b;--soft:#6d5d56;--line:#d9cbc3;--red:#b23a1e;--blue:#1f6fb0;--wall:#c98f77}
+*{box-sizing:border-box}
+body{margin:0;background:#efe5df;color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:34px 20px 50px}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em;max-width:17ch}
+h2{font-size:21px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+section{background:#fff;padding:22px;margin-top:20px;border-top:5px solid var(--wall)}
+.street{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:end;border-bottom:7px solid #8d817b;padding:14px 5% 0;margin-top:14px}
+.street svg{display:block;width:100%;max-width:290px;margin:auto}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:12px 5% 0}.say div{max-width:290px;margin:0 auto;width:100%}
+.say b{display:block;font-size:34px;line-height:1.1}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0}.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two>section{min-width:0}
+label{display:block;font-size:14px;margin:0 0 11px}label span{float:right;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--red)}select{width:100%;font:inherit;padding:7px;border:1px solid #a8968d;background:#fff;color:var(--ink)}
+button{font:inherit;font-size:14px;text-align:left;border:1px solid #a8968d;background:#fff;color:var(--ink);padding:7px 10px;margin:0 6px 7px 0;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.big{font-size:62px;line-height:1;font-weight:700;letter-spacing:-.03em}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--soft)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:6px 9px;font-size:13px;display:none;max-width:230px}
+text{font:13px "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;fill:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:0}.street,.say{gap:16px;padding-left:0;padding-right:0}section{padding:18px 15px}.say b{font-size:28px}}
+</style></head><body><main>
+<h1>Repaired, then unsafe again</h1>
+<p id="lead"></p>
+<section><h2>How the repair ended matters most</h2>
+<p class="soft">Each building has 100 windows. Red windows are the share filed unsafe again at the next inspection.</p>
+<div class="street" id="street"></div><div class="say" id="say"></div>
+<p class="soft" style="margin-top:14px">A repair programme means the wall was safe that day but still needed work within five years. Under the city's rule, any of that work left undone must be filed as unsafe next time.</p></section>
+<div class="two">
+<section><h2>Try a building</h2><p class="soft">These buildings are made up. The model runs on this page.</p>
+<div id="picks"></div><div class="big" id="risk"></div><p class="soft" id="riskt"></p><div id="form"></div></section>
+<section><h2>Said and found</h2><p class="soft" id="bandt"></p>
+<div class="key"><span><i style="background:var(--blue);border-radius:50%"></i>Model said</span><span><i style="background:var(--red)"></i>Filed unsafe again</span></div>
+<div id="bands"></div>
+<h2 style="margin-top:22px">Against the simple rule</h2><p class="soft">The simple rule uses only how the repair ended.</p>
+<table id="cmp"></table><p id="verdict" style="margin-top:12px"></p></section></div>
+<section><h2>The same pattern in three cycles</h2><p class="soft">Share filed unsafe again. The first two cycles were used for fitting, the last one only for testing.</p><table id="cyc"></table></section>
+<p class="soft" style="margin-top:20px">Recorded results from New York City facade filings and property records, as published 2026-12-31. An unsafe filing is a record of a condition found that day. This page can't tell whether any wall is safe, and it is not legal or engineering advice. No language model is used.</p>
+</main><div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null,R=D.r,$=i=>document.getElementById(i),pc=(v,d=0)=>(v*100).toFixed(d)+"%";
+const safe=R.by_end.safe.at(-1),prog=R.by_end.program.at(-1);
+$("lead").textContent=`New York's taller buildings have their outer walls inspected every five years. We followed ${R.buildings.toLocaleString("en")} buildings that were filed unsafe and then repaired. ${pc(R.again)} were filed unsafe again at the next inspection.`;
+function wall(v,name){const n=Math.round(v*100);let s=`<svg viewBox="0 0 230 ${name==="safe"?262:262}" role="img" aria-label="${n} of 100 windows are red"><path d="M6 14h218v248H6z" fill="${name==="safe"?"#d8a994":"#c98f77"}"/><path d="M0 4h230v12H0z" fill="#8a5b48"/><path d="M6 240h218v22H6z" fill="#a8745f"/><path d="M103 240h24v22h-24z" fill="#4b322a"/>`;
+for(let i=0;i<100;i++){const x=16+(i%10)*20,y=219-Math.floor(i/10)*21;s+=`<rect x="${x+1}" y="${y}" width="15" height="14" fill="${i<n?"#b23a1e":"#fff"}" stroke="#7a4d3b" stroke-width="${i<n?1.6:.6}"/>`}return s+"</svg>"}
+$("street").innerHTML=wall(safe.again,"safe")+wall(prog.again,"prog");
+$("say").innerHTML=[[safe,"after a repair that ended as safe"],[prog,"after a repair that ended on a repair programme"]].map(([b,t])=>`<div><b>${pc(b.again)}</b>unsafe again ${t} <span class="soft">(${b.buildings.toLocaleString("en")} buildings)</span></div>`).join("");
+const N=D.m.names,score=x=>{let z=D.m.start;for(const t of D.m.trees){let n=t[0];while(n.length>1)n=t[x[n[0]]<=n[1]?n[2]:n[3]];z+=n[0]}return 1/(1+Math.exp(-z))};
+let X={...D.made[0].x};
+const sel=[["end","How the repair ended",["Safe","Repair programme"]],["before","Filed one cycle earlier",["Safe","Repair programme","Unsafe","Not known"]],["boro","Borough",["Manhattan or Staten Island","Brooklyn","Bronx","Queens"]]];
+const rng=[["repair_years","Years from unsafe filing to last filing",0,5,.1],["year_built","Year built",1880,2010,1],["floors","Floors",7,50,1],["homes","Homes in the building",0,500,5]];
+$("form").innerHTML=sel.map(([k,t,o])=>`<label>${t}<select id="${k}">${o.map((v,i)=>`<option value="${i}">${v}</option>`).join("")}</select></label>`).join("")+rng.map(([k,t,a,b,s])=>`<label>${t}<span id="${k}v"></span><input type="range" id="${k}" min="${a}" max="${b}" step="${s}"></label>`).join("");
+const B=["earlier_repair_program","earlier_unsafe","earlier_unknown"],Q=["in_brooklyn","in_bronx","in_queens"];
+function show(){$("end").value=X.ended_with_repair_program;$("before").value=B.findIndex(k=>X[k])+1;$("boro").value=Q.findIndex(k=>X[k])+1;
+for(const[k]of rng){$(k).value=X[k];$(k+"v").textContent=k==="repair_years"?X[k].toFixed(1):X[k]}
+const p=score(N.map(k=>X[k]));$("risk").textContent=pc(p);$("riskt").textContent=`risk of being filed unsafe again. The average in the test was ${pc(R.again)}.`}
+$("form").oninput=e=>{const k=e.target.id,v=+e.target.value;if(k==="end")X.ended_with_repair_program=v;else if(k==="before")B.forEach((n,i)=>X[n]=+(i+1===v));else if(k==="boro")Q.forEach((n,i)=>X[n]=+(i+1===v));else X[k]=v;press(-1);show()};
+const press=j=>[...$("picks").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===j));
+D.made.forEach((m,i)=>{const b=document.createElement("button");b.textContent=m.name;b.onclick=()=>{X={...m.x};press(i);show()};$("picks").append(b)});press(0);show();
+$("bandt").textContent=`The ${R.buildings.toLocaleString("en")} test buildings in five equal groups, from lowest to highest risk.`;
+const px=v=>86+v/.5*270;let g=`<svg viewBox="0 0 380 222" width="100%" role="img" aria-label="Model risk and outcome in five groups">`;
+for(const v of[0,.1,.2,.3,.4,.5])g+=`<path d="M${px(v)} 6V192" stroke="#eadfd9"/><text x="${px(v)}" y="210" text-anchor="middle">${pc(v)}</text>`;
+R.bands.forEach((b,i)=>{const y=24+i*37;g+=`<g class="b" tabindex="0" data-t="Group ${i+1}: model said ${pc(b.said,1)}, found ${pc(b.again,1)} of ${b.buildings}"><path d="M0 ${y-18}h380v36H0z" fill="transparent"/><text x="0" y="${y+4}">${["Lowest","Second","Middle","Fourth","Highest"][i]}</text><path d="M${px(b.said)} ${y}H${px(b.again)}" stroke="#bfaea5" stroke-width="2"/><rect x="${px(b.again)-5}" y="${y-5}" width="10" height="10" fill="#b23a1e" stroke="#fff" stroke-width="2" paint-order="stroke"/><circle cx="${px(b.said)}" cy="${y}" r="5" fill="#1f6fb0" stroke="#fff" stroke-width="2" paint-order="stroke"/></g>`});
+$("bands").innerHTML=g+"</svg>";
+const tip=$("tip");document.querySelectorAll(".b").forEach(e=>{const on=()=>{const r=e.getBoundingClientRect();tip.textContent=e.dataset.t;tip.style.display="block";tip.style.left=Math.min(r.left+80,innerWidth-240)+"px";tip.style.top=r.top-34+"px"};e.onmouseenter=e.onfocus=on;e.onmouseleave=e.onblur=()=>tip.style.display="none"});
+const pt=v=>(v*100).toFixed(1);
+$("cmp").innerHTML=`<tr><th>Test</th><th>Model</th><th>Simple</th></tr><tr><td>Ranking (AUC, higher is better)</td><td>${R.ours.auc.toFixed(3)}</td><td>${R.simple.auc.toFixed(3)}</td></tr><tr><td>Unsafe again in the top fifth</td><td>${pc(R.ours.top,1)}</td><td>${pc(R.simple.top,1)}</td></tr><tr><td>Brier error (lower is better)</td><td>${R.ours.brier.toFixed(4)}</td><td>${R.simple.brier.toFixed(4)}</td></tr>`;
+$("verdict").textContent=`The model orders the whole list better. It did not beat the simple rule in the top fifth or on the size of its errors. If you only have time for a few buildings, start with those left on a repair programme.`;
+$("cyc").innerHTML=`<tr><th>Repaired in</th><th>Ended safe</th><th>Buildings</th><th>On a programme</th><th>Buildings</th></tr>`+R.by_end.safe.map((s,i)=>{const p=R.by_end.program[i];return`<tr><td>Cycle ${s.cycle}</td><td>${pc(s.again,1)}</td><td>${s.buildings.toLocaleString("en")}</td><td>${pc(p.again,1)}</td><td>${p.buildings.toLocaleString("en")}</td></tr>`}).join("");
+</script></body></html>

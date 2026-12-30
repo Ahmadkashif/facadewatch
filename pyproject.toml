@@ -1,0 +1,25 @@
+[project]
+name = "facadewatch"
+version = "0.1.0"
+description = "Which repaired facades are likely to be filed unsafe again"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Ahmad Kashif" }]
+dependencies = []
+
+[project.scripts]
+facadewatch = "facadewatch.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "scikit-learn>=1.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/facadewatch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
